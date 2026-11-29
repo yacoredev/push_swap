@@ -23,9 +23,16 @@ void    reverse_rotate_a(t_list **first);
 void    reverse_rotate_b(t_list **stack_b);
 void    reverse_rotate_ab(t_list **stack_a, t_list **stack_b,
     void (*reverse_rotate_a)(t_list **), void (*reverse_rotate_b)(t_list **));
+
 /*******************************************************************/
 
-void    free_content(void *value);
-void    print_stack(void *content);
+// we don't need it
+void	print_stack_content(void *content);
+t_list	*creat_fill_stack(t_list  *stack_a, int argc, char **argv);
+
+/************************* ALGORITHMS SORT ****************************/
+void	selection_sort(t_list **stack_a, t_list **stack_b);
+
+/**********************************************************************/
 
 #endif

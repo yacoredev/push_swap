@@ -38,6 +38,7 @@ void    push_a(t_list **stack_a, t_list **stack_b)
     *stack_a = *stack_b;
     *stack_b = next_node;
 }
+
 void    push_b(t_list **stack_a, t_list **stack_b)
 {
     push_a(stack_b, stack_a);

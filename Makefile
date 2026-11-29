@@ -1,7 +1,7 @@
 PROGRAM = push_swap
 LIBRARY = Libft/libft.a
 
-SRCS = operations.c push_swap_utils.c stack_implementation.c
+SRCS = main.c operations.c push_swap_utils.c sort_algorithms.c
 OBJS = $(SRCS:%.c=%.o)
 
 SRCS_LIB = Libft/ft_toupper.c Libft/ft_calloc.c Libft/ft_memmove.c Libft/ft_isalpha.c Libft/ft_isalnum.c \

@@ -1,24 +1,24 @@
 #include "push_swap.h"
 
-static int	index_node(t_list *stack, int number)
-{
-	int	index;
+// static int	index_node(t_list *stack, int number)
+// {
+// 	int	index;
 
-	index = 0;
-	while (stack)
-	{
-		if (*((int *)(stack->content)) == number)
-			return (index);
-		stack = stack->next;
-		index++;
-	}
-	return (-1);
-}
+// 	index = 0;
+// 	while (stack)
+// 	{
+// 		if (*((int *)(stack->content)) == number)
+// 			return (index);
+// 		stack = stack->next;
+// 		index++;
+// 	}
+// 	return (-1);
+// }
+
 
 void	selection_sort(t_list **stack_a, t_list **stack_b)
 {
 	t_list *tmp;
-	t_list *tmp2;
 	int	hold;
 	int	value;
 	int	index;
@@ -26,9 +26,7 @@ void	selection_sort(t_list **stack_a, t_list **stack_b)
 	// int	i;
 	int	j;
 
-	size = ft_lstsize(stack_a);
-	// tmp = *stack_a;
-	// tmp2 = tmp;
+	size = ft_lstsize(*stack_a);
 	// i = 0;
 	while (size)
 	{
@@ -38,7 +36,6 @@ void	selection_sort(t_list **stack_a, t_list **stack_b)
 		j = 0;
 		while (j < size - 1)
 		{
-			// 1. find min + position
 			value = *((int *)((tmp->next)->content));
 			if (value < hold)
 			{
@@ -63,37 +60,16 @@ void	selection_sort(t_list **stack_a, t_list **stack_b)
 			j = 0;
 			while (j < size - index)
 			{
-
+				reverse_rotate_a(stack_a);
 				j++;
 			}
 
 		}
-
 		// 3. pb
-		push_b(*stack_a, *stack_b);
+		push_b(stack_a, stack_b);
 		size--;
 	}
-
-	// tmp = *stack_b;
 	while (*stack_b)
-	{
-		push_a(*stack_a, *stack_b);
-		*stack_b = (*stack_b)->next;
-	}
-}
+		push_a(stack_a, stack_b);
 
-#include <stdio.h>
-int main()
-{
-	int	arr[] = {4, 8, 5};
-	int size = sizeof(arr) / sizeof(arr[0]);
-
-	for (int i = 0; i < size; i++)
-		printf("%d ", arr[i]);
-
-	selection_sort(arr, size);
-	printf("\n");
-
-	for (int i = 0; i < size; i++)
-		printf("%d ", arr[i]);
 }
