@@ -15,28 +15,29 @@
 // 	return (-1);
 // }
 
-
-void	selection_sort(t_list **stack_a, t_list **stack_b)
+size_t	selection_sort(t_list **stack_a, t_list **stack_b)
 {
 	t_list *tmp;
+	size_t	count_op;
 	int	hold;
 	int	value;
 	int	index;
 	int	size;
-	// int	i;
 	int	j;
 
+	count_op = 0;
 	size = ft_lstsize(*stack_a);
-	// i = 0;
 	while (size)
 	{
 		index = 0;
-		hold = *((int *)((*stack_a)->content));
-		tmp = *stack_a;
+		hold = *(int *)(*stack_a)->content;
+		// add here
+		tmp = (*stack_a)->next;
 		j = 0;
 		while (j < size - 1)
 		{
-			value = *((int *)((tmp->next)->content));
+			// add here
+			value = *(int *)(tmp->content);
 			if (value < hold)
 			{
 				hold = value;
@@ -45,13 +46,14 @@ void	selection_sort(t_list **stack_a, t_list **stack_b)
 			tmp = tmp->next;
 			j++;
 		}
-		// 2. rotate A until min is top
 		if (index <= size / 2)
 		{
 			j = 0;
 			while (j < index)
 			{
 				rotate_a(stack_a);
+				ft_putstr_fd("ra\n", 1);
+				count_op++;
 				j++;
 			}
 		}
@@ -61,15 +63,22 @@ void	selection_sort(t_list **stack_a, t_list **stack_b)
 			while (j < size - index)
 			{
 				reverse_rotate_a(stack_a);
+				ft_putstr_fd("rra\n", 1);
+				count_op++;
 				j++;
 			}
 
 		}
-		// 3. pb
 		push_b(stack_a, stack_b);
+		ft_putstr_fd("pb\n", 1);
+		count_op++;
 		size--;
 	}
 	while (*stack_b)
+	{
 		push_a(stack_a, stack_b);
-
+		ft_putstr_fd("pa\n", 1);
+		count_op++;
+	}
+	return (count_op);
 }

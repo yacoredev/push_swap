@@ -33,3 +33,30 @@ t_list   *creat_fill_stack(t_list  *stack_a, int argc, char **argv)
     }
     return (stack_a);
 }
+
+float compute_disorder(t_list *stack_a)
+{
+    t_list  *tmp;
+    float   mistakes;
+    float   total_pairs;
+    int     curr;
+    int     next;
+
+    mistakes = 0;
+    total_pairs = 0;
+    while (stack_a)
+    {
+        curr = *(int *)stack_a->content;
+        tmp = stack_a->next;
+        while (tmp)
+        {
+            next = *(int *)tmp->content;
+            if (curr > next)
+                mistakes++;
+            total_pairs++;
+            tmp = tmp->next;
+        }
+        stack_a = stack_a->next;
+    }
+    return (mistakes / total_pairs);
+}

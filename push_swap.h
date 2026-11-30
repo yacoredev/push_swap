@@ -29,6 +29,7 @@ void    reverse_rotate_ab(t_list **stack_a, t_list **stack_b,
 // we don't need it
 void	print_stack_content(void *content);
 t_list	*creat_fill_stack(t_list  *stack_a, int argc, char **argv);
+float   compute_disorder(t_list *stack_a);
 
 /************************* ALGORITHMS SORT ****************************/
 void	selection_sort(t_list **stack_a, t_list **stack_b);

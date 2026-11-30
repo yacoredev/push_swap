@@ -13,7 +13,7 @@ void    swap_a(t_list *first_node)
 
     tmp = first_node->content;
     first_node->content = next_node->content;
-    next_node->content = tmp; 
+    next_node->content = tmp;
 }
 
 void    swap_b(t_list *first_node)
@@ -72,7 +72,6 @@ void    rotate_ab(t_list **stack_a, t_list **stack_b,
 
 void    reverse_rotate_a(t_list **first)
 {
-    t_list  *prev_last;
     t_list  *last;
     t_list  *tmp;
 
@@ -83,7 +82,6 @@ void    reverse_rotate_a(t_list **first)
     {
         tmp = tmp->next;
     }
-    prev_last = tmp;
     last = tmp->next;
     last->next = *first;
     tmp->next = NULL;
