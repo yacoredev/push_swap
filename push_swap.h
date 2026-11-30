@@ -32,7 +32,9 @@ t_list	*creat_fill_stack(t_list  *stack_a, int argc, char **argv);
 float   compute_disorder(t_list *stack_a);
 
 /************************* ALGORITHMS SORT ****************************/
-void	selection_sort(t_list **stack_a, t_list **stack_b);
+size_t	selection_sort(t_list **stack_a, t_list **stack_b);
+// not compile just a test
+void    radix_sort(t_list **stack_a, t_list **stack_b);
 
 /**********************************************************************/
 

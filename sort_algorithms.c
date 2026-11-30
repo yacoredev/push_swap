@@ -15,6 +15,7 @@
 // 	return (-1);
 // }
 
+// O(n^2)
 size_t	selection_sort(t_list **stack_a, t_list **stack_b)
 {
 	t_list *tmp;
@@ -81,4 +82,39 @@ size_t	selection_sort(t_list **stack_a, t_list **stack_b)
 		count_op++;
 	}
 	return (count_op);
+}
+
+// O(n log n) loop n w dakhelha log n
+// for (i = 0; i < n; i++)
+// {
+//     x = n;
+//     while (x > 1)
+//         x /= 2;
+// }
+void    radix_sort(t_list **stack_a, t_list **stack_b)
+{
+	int i;
+    int size = ft_lstsize(*stack_a);
+	int size_b;
+	int value;
+    // creat function count max_bit
+    int max_bit = 3;
+    int bit = 0;
+    while (bit < max_bit)
+    {
+		i = 0;
+        while (i < size)
+        {
+			value = *(int *)(*stack_a)->content;
+            if (!((value >> bit) & 1))
+                push_b(stack_a, stack_b);
+            else
+                rotate_a(stack_a);
+            i++;
+        }
+		size_b = ft_lstsize(*stack_b);
+		while(size_b--)
+			push_a(stack_a, stack_b);
+        bit++;
+    }
 }

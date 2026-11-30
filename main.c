@@ -23,7 +23,7 @@ int main(int argc, char **argv)
         stack_b = NULL;
         printf("disorder: %.2f\n", compute_disorder(stack_a));
         // printf("operations: %zu\n", selection_sort(&stack_a, &stack_b));
-		// selection_sort(&stack_a, &stack_b);
+		radix_sort(&stack_a, &stack_b);
 
         ft_putstr_fd("\n-----STACK A-----\n", 1);
         print_stack(stack_a);
