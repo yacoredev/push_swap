@@ -91,14 +91,36 @@ size_t	selection_sort(t_list **stack_a, t_list **stack_b)
 //     while (x > 1)
 //         x /= 2;
 // }
+int	ft_max_bit(t_list *stack_a)
+{
+	int	max_bit;
+	int	max_value;
+	int	value;
+
+	max_value = 0;
+	while(stack_a)
+	{
+		value = *(int *)stack_a->content;
+		if (max_value < value)
+			max_value = value;
+		stack_a = stack_a->next;
+	}
+	max_bit = 0;
+	while (max_value)
+	{
+		max_value = max_value >> 1;
+		max_bit++;
+	}
+	return (max_bit);
+}
+
 void    radix_sort(t_list **stack_a, t_list **stack_b)
 {
 	int i;
-    int size = ft_lstsize(*stack_a);
-	int size_b;
 	int value;
-    // creat function count max_bit
-    int max_bit = 3;
+
+    int size = ft_lstsize(*stack_a);
+    int max_bit = ft_max_bit(*stack_a);
     int bit = 0;
     while (bit < max_bit)
     {
@@ -106,15 +128,23 @@ void    radix_sort(t_list **stack_a, t_list **stack_b)
         while (i < size)
         {
 			value = *(int *)(*stack_a)->content;
-            if (!((value >> bit) & 1))
-                push_b(stack_a, stack_b);
+            if ((value >> bit) & 1)
+			{
+				rotate_a(stack_a);
+				ft_putstr_fd("ra\n", 1);
+			}
             else
-                rotate_a(stack_a);
+			{
+				push_b(stack_a, stack_b);
+				ft_putstr_fd("pb\n", 1);
+			}
             i++;
         }
-		size_b = ft_lstsize(*stack_b);
-		while(size_b--)
+		while(*stack_b)
+		{
 			push_a(stack_a, stack_b);
+			ft_putstr_fd("pa\n", 1);
+		}
         bit++;
     }
 }

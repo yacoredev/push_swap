@@ -86,6 +86,7 @@ void    reverse_rotate_a(t_list **first)
     last->next = *first;
     tmp->next = NULL;
     *first = last;
+    
 }
 
 void    reverse_rotate_b(t_list **stack_b)
