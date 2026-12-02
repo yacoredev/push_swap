@@ -1,20 +1,5 @@
 #include "push_swap.h"
 
-// static int	index_node(t_list *stack, int number)
-// {
-// 	int	index;
-
-// 	index = 0;
-// 	while (stack)
-// 	{
-// 		if (*((int *)(stack->content)) == number)
-// 			return (index);
-// 		stack = stack->next;
-// 		index++;
-// 	}
-// 	return (-1);
-// }
-
 // O(n^2)
 size_t	selection_sort(t_list **stack_a, t_list **stack_b)
 {
@@ -32,12 +17,10 @@ size_t	selection_sort(t_list **stack_a, t_list **stack_b)
 	{
 		index = 0;
 		hold = *(int *)(*stack_a)->content;
-		// add here
 		tmp = (*stack_a)->next;
 		j = 0;
 		while (j < size - 1)
 		{
-			// add here
 			value = *(int *)(tmp->content);
 			if (value < hold)
 			{
@@ -91,52 +74,51 @@ size_t	selection_sort(t_list **stack_a, t_list **stack_b)
 //     while (x > 1)
 //         x /= 2;
 // }
+
 int	ft_max_bit(t_list *stack_a)
 {
 	int	max_bit;
-	int	max_value;
-	int	value;
+	int	max_rank;
 
-	max_value = 0;
-	while(stack_a)
-	{
-		value = *(int *)stack_a->content;
-		if (max_value < value)
-			max_value = value;
-		stack_a = stack_a->next;
-	}
+	max_rank = ft_lstsize(stack_a) - 1;
 	max_bit = 0;
-	while (max_value)
+	while (max_rank)
 	{
-		max_value = max_value >> 1;
+		max_rank = max_rank >> 1;
 		max_bit++;
 	}
 	return (max_bit);
 }
 
-void    radix_sort(t_list **stack_a, t_list **stack_b)
+size_t	radix_sort(t_list **stack_a, t_list **stack_b)
 {
+	size_t count_op;
+	int max_rank;
+    int max_bit;
+	int bit;
+    int size;
 	int i;
-	int value;
-
-    int size = ft_lstsize(*stack_a);
-    int max_bit = ft_max_bit(*stack_a);
-    int bit = 0;
+	
+	ft_setrank(*stack_a);
+	max_bit = ft_max_bit(stack_a)
+	count_op = 0;
+    bit = 0;
     while (bit < max_bit)
     {
 		i = 0;
         while (i < size)
         {
-			value = *(int *)(*stack_a)->content;
-            if ((value >> bit) & 1)
+            if (((*stack_a)->rank >> bit) & 1)
 			{
 				rotate_a(stack_a);
 				ft_putstr_fd("ra\n", 1);
+				count_op++;
 			}
             else
 			{
 				push_b(stack_a, stack_b);
 				ft_putstr_fd("pb\n", 1);
+				count_op++;
 			}
             i++;
         }
@@ -144,7 +126,9 @@ void    radix_sort(t_list **stack_a, t_list **stack_b)
 		{
 			push_a(stack_a, stack_b);
 			ft_putstr_fd("pa\n", 1);
+			count_op++;
 		}
         bit++;
     }
+	return (count_op);
 }

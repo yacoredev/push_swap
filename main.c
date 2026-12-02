@@ -2,12 +2,12 @@
 #include "Libft/libft.h"
 #include <stdio.h>
 
-// static void	print_stack(t_list *stack)
-// {
-// 	ft_lstiter(stack, print_stack_content);
-// 	printf("size of stack: %u\n", ft_lstsize(stack));
-// 	ft_putstr_fd("-----------------\n", 1);
-// }
+static void	print_stack(t_list *stack)
+{
+	ft_lstiter(stack, print_stack_content);
+	printf("size of stack: %u\n", ft_lstsize(stack));
+	ft_putstr_fd("-----------------\n", 1);
+}
 
 int main(int argc, char **argv)
 {
@@ -21,15 +21,15 @@ int main(int argc, char **argv)
             return (1);
 
         stack_b = NULL;
-        // printf("disorder: %.2f\n", compute_disorder(stack_a));
+        printf("disorder: %.2f\n", compute_disorder(stack_a));
         // printf("operations: %zu\n", selection_sort(&stack_a, &stack_b));
-		radix_sort(&stack_a, &stack_b);
+        printf("operations: %zu\n", radix_sort(&stack_a, &stack_b));
 
-        // ft_putstr_fd("\n-----STACK A-----\n", 1);
-        // print_stack(stack_a);
+        ft_putstr_fd("\n-----STACK A-----\n", 1);
+        print_stack(stack_a);
 
-        // ft_putstr_fd("\n-----STACK B-----\n", 1);
-		// print_stack(stack_b);
+        ft_putstr_fd("\n-----STACK B-----\n", 1);
+		print_stack(stack_b);
 
         ft_lstclear(&stack_a, free);
     }

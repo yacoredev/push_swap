@@ -1,5 +1,31 @@
 #include "push_swap.h"
 
+int	ft_ranknode(t_list *stack_a, int number)
+{
+	int		rank;
+
+	rank = 0;
+	while (stack_a)
+	{
+		if (number > *(int *)stack_a->content)
+			rank++;
+		stack_a = stack_a->next;
+	}
+	return (rank);
+}
+
+void	ft_setrank(t_list *stack_a)
+{
+	t_list *tmp;
+
+	tmp = stack_a;
+	while (tmp)
+	{
+		tmp->rank = ft_ranknode(stack_a, *(int *)tmp->content);
+		tmp = tmp->next;
+	}
+}
+
 void    print_stack_content(void *content)
 {
     int nbr;
@@ -28,6 +54,7 @@ t_list   *creat_fill_stack(t_list  *stack_a, int argc, char **argv)
         node = ft_lstnew(content);
         if (!node)
             return (NULL);
+		node->rank = 0;
         ft_lstadd_back(&stack_a, node);
         i++;
     }

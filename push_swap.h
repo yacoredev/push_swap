@@ -24,17 +24,18 @@ void    reverse_rotate_b(t_list **stack_b);
 void    reverse_rotate_ab(t_list **stack_a, t_list **stack_b,
     void (*reverse_rotate_a)(t_list **), void (*reverse_rotate_b)(t_list **));
 
-/*******************************************************************/
+/*************************** Utils ********************************/
 
 // we don't need it
 void	print_stack_content(void *content);
+void	ft_setrank(t_list *stack_a);
+int		ft_ranknode(t_list *stack_a, int number);
 t_list	*creat_fill_stack(t_list  *stack_a, int argc, char **argv);
 float   compute_disorder(t_list *stack_a);
 
 /************************* ALGORITHMS SORT ****************************/
 size_t	selection_sort(t_list **stack_a, t_list **stack_b);
-// not compile just a test
-void    radix_sort(t_list **stack_a, t_list **stack_b);
+size_t    radix_sort(t_list **stack_a, t_list **stack_b);
 
 /**********************************************************************/
 
