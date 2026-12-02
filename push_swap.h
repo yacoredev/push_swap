@@ -2,8 +2,21 @@
 # define PUSH_SWAP
 
 #include "Libft/libft.h"
-
+// just for test
 #include <stdlib.h>
+
+typedef enum e_options
+{
+	SIMPLE,
+    MEDIUM,
+    COMPLEX,
+    ADAPTIVE
+}	t_options;
+
+typedef struct s_flags
+{
+	t_options	strategy;
+}	t_flags;
 
 /******************** OPERATIONS *********************************/
 void    swap_a(t_list *first_node);

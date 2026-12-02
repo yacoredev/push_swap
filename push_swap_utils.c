@@ -1,5 +1,45 @@
 #include "push_swap.h"
 
+int	parse_numbers(int argc, char **argv)
+{
+	char	**numbers;
+	char *str = argv[1];
+	int i;
+
+	i = 0;
+	while (i < argc)
+	{
+		numbers = ft_split(str, ' ');
+		while (numbers)
+		{
+			content = malloc(sizeof(int));
+			if (!content)
+				return (NULL);
+			*content = ft_atoi(*numbers);
+			node = ft_lstnew(content);
+			if (!node)
+				return (NULL);
+			ft_lstadd_back(&stack_a, node);
+			numbers++;
+		}
+	}
+}
+
+int	check_flags(char *str, t_flags *option)
+{
+	if (!ft_strcmp(str, "--simple"))
+		option->strategy = SIMPLE;
+	else if (!ft_strcmp(str, "--medium"))
+		option->strategy = MEDIUM;
+	else if (!ft_strcmp(str, "--complex"))
+		option->strategy = COMPLEX;
+	else if (!ft_strcmp(str, "--adaptive"))
+		option->strategy = ADAPTIVE;
+	else
+		return (0);
+	return (1);
+}
+
 int	ft_ranknode(t_list *stack_a, int number)
 {
 	int		rank;

@@ -13,13 +13,23 @@ int main(int argc, char **argv)
 {
     t_list *stack_a;
     t_list *stack_b;
+	t_flags option;
 
     if (argc > 1)
     {
+		option.strategy = ADAPTIVE;
+		if (check_flags(argv[1], &option))
+		{
+			argv++;
+			argc--;
+		}
+		// y3ni kayn flag safi
+		if (argc == 1)
+			return (0);
+		parse_numbers(argc, argv);
         stack_a = creat_fill_stack(NULL, argc, argv);
         if (!stack_a)
             return (1);
-
         stack_b = NULL;
         printf("disorder: %.2f\n", compute_disorder(stack_a));
         // printf("operations: %zu\n", selection_sort(&stack_a, &stack_b));
