@@ -93,14 +93,14 @@ int	ft_max_bit(t_list *stack_a)
 size_t	radix_sort(t_list **stack_a, t_list **stack_b)
 {
 	size_t count_op;
-	int max_rank;
     int max_bit;
 	int bit;
-    int size;
+	int size;
 	int i;
 	
 	ft_setrank(*stack_a);
-	max_bit = ft_max_bit(stack_a)
+	max_bit = ft_max_bit(*stack_a);
+	size = ft_lstsize(*stack_a);
 	count_op = 0;
     bit = 0;
     while (bit < max_bit)
