@@ -23,17 +23,20 @@ int main(int argc, char **argv)
 			argv++;
 			argc--;
 		}
-		// y3ni kayn flag safi
+		// y3ni kayn flag only
 		if (argc == 1)
 			return (0);
-		parse_numbers(argc, argv);
-        stack_a = creat_fill_stack(NULL, argc, argv);
-        if (!stack_a)
-            return (1);
+		stack_a = NULL;
+		if (parse_numbers(argc, argv, &stack_a))
+			return (1);
+        // stack_a = creat_fill_stack(NULL, argc, argv);
+        // if (!stack_a)
+        //     return (1);
         stack_b = NULL;
         printf("disorder: %.2f\n", compute_disorder(stack_a));
         // printf("operations: %zu\n", selection_sort(&stack_a, &stack_b));
-        printf("operations: %zu\n", radix_sort(&stack_a, &stack_b));
+        // printf("operations: %zu\n", radix_sort(&stack_a, &stack_b));
+		printf("operations: %zu\n", chunk_sort(&stack_a, &stack_b));
 
         ft_putstr_fd("\n-----STACK A-----\n", 1);
         print_stack(stack_a);

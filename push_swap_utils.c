@@ -1,28 +1,80 @@
 #include "push_swap.h"
 
-int	parse_numbers(int argc, char **argv)
+int	check_dup(t_list *stack_a, int nbr)
+{
+	while (stack_a)
+	{
+		if (*(int *)stack_a->content == nbr)
+			return (1);
+		stack_a = stack_a->next;
+	}
+	return (0);
+}
+
+void	free_asciinumbers(char **numbers)
+{
+	char **tmp;
+
+	tmp = numbers;
+	while (*tmp)
+	{
+		free(*tmp);
+		tmp++;
+	}
+	free(numbers);
+}
+
+int	parse_numbers(int argc, char **argv, t_list **stack_a)
 {
 	char	**numbers;
-	char *str = argv[1];
+	char	**tmp;
+	int		*content;
+	t_list	*node;
 	int i;
 
-	i = 0;
+	i = 1;
 	while (i < argc)
 	{
-		numbers = ft_split(str, ' ');
-		while (numbers)
+		numbers = ft_split(argv[i], WHITESPACE);
+		if (!numbers || !*numbers)
+		{
+			ft_lstclear(stack_a, free);
+			return (1);
+		}
+		tmp = numbers;
+		while (*tmp)
 		{
 			content = malloc(sizeof(int));
 			if (!content)
-				return (NULL);
-			*content = ft_atoi(*numbers);
+			{
+				ft_lstclear(stack_a, free);
+				free_asciinumbers(numbers);
+				return (1);
+			}
+			if (ft_atoi(*tmp, content))
+			{
+				ft_lstclear(stack_a, free);
+				free_asciinumbers(numbers);
+				return (1);
+			}
+			if (check_dup(*stack_a, *content))
+				return (1);
 			node = ft_lstnew(content);
 			if (!node)
-				return (NULL);
-			ft_lstadd_back(&stack_a, node);
-			numbers++;
+			{
+				// ft_lstmapi!
+				free(content);
+				ft_lstclear(stack_a, free);
+				free_asciinumbers(numbers);
+				return (1);
+			}
+			ft_lstadd_back(stack_a, node);
+			tmp++;
 		}
+		free_asciinumbers(numbers);
+		i++;
 	}
+	return (0);
 }
 
 int	check_flags(char *str, t_flags *option)
@@ -78,28 +130,28 @@ void    print_stack_content(void *content)
     ft_putchar_fd('\n', 1);
 }
 
-t_list   *creat_fill_stack(t_list  *stack_a, int argc, char **argv)
-{
-    t_list  *node;
-    int     *content;
-    int     i;
+// t_list   *creat_fill_stack(t_list  *stack_a, int argc, char **argv)
+// {
+//     t_list  *node;
+//     int     *content;
+//     int     i;
 
-    i = 1;
-    while (i < argc)
-    {
-        content = malloc(sizeof(int));
-        if (!content)
-            return (NULL);
-        *content = ft_atoi(argv[i]);
-        node = ft_lstnew(content);
-        if (!node)
-            return (NULL);
-		node->rank = 0;
-        ft_lstadd_back(&stack_a, node);
-        i++;
-    }
-    return (stack_a);
-}
+//     i = 1;
+//     while (i < argc)
+//     {
+//         content = malloc(sizeof(int));
+//         if (!content)
+//             return (NULL);
+//         *content = ft_atoi(argv[i]);
+//         node = ft_lstnew(content);
+//         if (!node)
+//             return (NULL);
+// 		node->rank = 0;
+//         ft_lstadd_back(&stack_a, node);
+//         i++;
+//     }
+//     return (stack_a);
+// }
 
 float compute_disorder(t_list *stack_a)
 {

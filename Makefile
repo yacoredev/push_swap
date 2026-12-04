@@ -5,7 +5,7 @@ SRCS = main.c operations.c push_swap_utils.c sort_algorithms.c
 OBJS = $(SRCS:%.c=%.o)
 
 SRCS_LIB = Libft/ft_toupper.c Libft/ft_calloc.c Libft/ft_memmove.c Libft/ft_isalpha.c Libft/ft_isalnum.c \
-	Libft/ft_lstdelone.c Libft/ft_isprint.c Libft/ft_strncmp.c Libft/ft_tolower.c Libft/ft_bzero.c \
+	Libft/ft_lstdelone.c Libft/ft_isprint.c Libft/ft_strcmp.c Libft/ft_tolower.c Libft/ft_bzero.c \
 	Libft/ft_atoi.c Libft/ft_memchr.c Libft/ft_strmapi.c Libft/ft_lstadd_back.c Libft/ft_isascii.c \
 	Libft/ft_strnstr.c Libft/ft_strlcat.c Libft/ft_strchr.c Libft/ft_memcpy.c Libft/ft_lstsize.c \
 	Libft/ft_strtrim.c Libft/ft_putendl_fd.c Libft/ft_isdigit.c Libft/ft_strlcpy.c Libft/ft_strjoin.c \

@@ -67,13 +67,82 @@ size_t	selection_sort(t_list **stack_a, t_list **stack_b)
 	return (count_op);
 }
 
-// O(n log n) loop n w dakhelha log n
-// for (i = 0; i < n; i++)
-// {
-//     x = n;
-//     while (x > 1)
-//         x /= 2;
-// }
+
+// need! more und
+int	nbr_chunks(size)
+{
+	int	i = 1;
+
+	while (i * i < size)
+		i++;
+	return (i);
+}
+// #include <stdio.h>
+/*
+	Example:
+	count_range(*stack_a, 0, 3);
+		return 4 ila kaynin elements fstack kamlin aw dakchi li b9a fih
+		ktrutorn ch7al mn elment li khas npush f push_chunk
+ */
+int	count_range(t_list *stack, int min, int max)
+{
+	int count_elm;
+
+	// 4....7
+	count_elm = 0;
+	while (stack)
+	{
+		if (stack->rank >= min && stack->rank <= max)
+			count_elm++;
+		stack = stack->next;
+	}
+	return (count_elm);
+}
+
+void	push_chunk(t_list **a, t_list **b, int min, int max, int count)
+{
+	int	push;
+
+	push = 0;
+	while (push < count)
+	{
+		if ((*a)->rank >= min && (*a)->rank <= max)
+		{
+			push_b(a, b);
+			push++;
+		}
+		else
+			rotate_a(a);
+	}
+}
+
+void	push_back_to_a(t_list **a, t_list **b)
+{
+	while (*b)
+		push_a(a, b);
+}
+
+size_t	chunk_sort(t_list **stack_a, t_list **stack_b)
+{
+	int min, max;
+	int size = ft_lstsize(*stack_a);
+	int	k = nbr_chunks(size);
+	int chunk_size = (size + k - 1) / k;
+
+	int i= 0;
+	while (i < chunk_size)
+	{
+		min = i * k;
+		max = min + k - 1;
+		if (max >= size)
+			max = size - 1;
+		push_chunk(stack_a, stack_b, min, max, count_range(stack_a, min, max));
+		i;
+	}
+	push_back_to_a(stack_a, stack_b);
+}
+
+
 
 int	ft_max_bit(t_list *stack_a)
 {

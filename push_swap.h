@@ -5,6 +5,8 @@
 // just for test
 #include <stdlib.h>
 
+#define WHITESPACE " \t\n\v\f\r"
+
 typedef enum e_options
 {
 	SIMPLE,
@@ -45,10 +47,13 @@ void	ft_setrank(t_list *stack_a);
 int		ft_ranknode(t_list *stack_a, int number);
 t_list	*creat_fill_stack(t_list  *stack_a, int argc, char **argv);
 float   compute_disorder(t_list *stack_a);
+int		check_flags(char *str, t_flags *option);
+int		parse_numbers(int argc, char **argv, t_list **stack_a);
 
 /************************* ALGORITHMS SORT ****************************/
 size_t	selection_sort(t_list **stack_a, t_list **stack_b);
 size_t    radix_sort(t_list **stack_a, t_list **stack_b);
+size_t	chunk_sort(t_list **stack_a, t_list **stack_b);
 
 /**********************************************************************/
 
